@@ -80,8 +80,8 @@ export function SkillsIcons() {
       sx={{
         display: "flex",
         flexWrap: "wrap",
-        gap: 4,
         justifyContent: "center",
+        gap: { xs: 2, sm: 3, md: 4 },
         mt: 4,
       }}
     >
@@ -95,8 +95,14 @@ export function SkillsIcons() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              width: { xs: 0, sm: 100, md: 120 },
-              height: { xs: 80, sm: 100, md: 120 },
+              flexBasis: {
+                xs: "30%",  // ocupa 30% da largura no mobile (~3 por linha)
+                sm: "22%",  // 4 por linha no tablet
+                md: "15%",  // mais ícones por linha no desktop
+              },
+              minWidth: 80,
+              maxWidth: 120,
+              aspectRatio: "1 / 1",
               borderRadius: 2,
               backgroundColor: "#f9f9f9",
               boxShadow: 1,
@@ -112,7 +118,7 @@ export function SkillsIcons() {
               src={skill.src}
               alt={skill.alt}
               sx={{
-                width: { xs: 40, sm: 60, md: 70 },
+                width: { xs: 60, sm: 50, md: 60 },
                 height: "auto",
               }}
             />

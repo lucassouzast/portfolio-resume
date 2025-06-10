@@ -1,15 +1,8 @@
-import AppBar from "@mui/material/AppBar";
-import Button from "@mui/material/Button";
-import Toolbar from "@mui/material/Toolbar";
-import Typography from "@mui/material/Typography";
 import Container from "@mui/material/Container";
-import HomeIcon from "@mui/icons-material/Home";
-import PersonIcon from "@mui/icons-material/Person";
-import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
-import AlternateEmailIcon from "@mui/icons-material/AlternateEmail";
-import devSvg from "../public/Code typing-amico.svg";
-import { CssBaseline, Box, Divider } from "@mui/material";
+import devSvg from "./assets/Code typing-amico.svg";
+import { Divider, CssBaseline, Typography, Box } from "@mui/material";
 import { SkillsIcons } from "./components/Skills";
+import ResponsiveAppBar from "./components/ResponsiveAppBar";
 
 function App() {
   return (
@@ -22,44 +15,7 @@ function App() {
           color: "#fff",
         }}
       >
-        <AppBar
-          position="fixed"
-          color="primary"
-          elevation={3}
-          sx={{ bgcolor: "#1e1e2f" }}
-        >
-          <Toolbar>
-            <Typography
-              variant="h6"
-              sx={{
-                flexGrow: 1,
-                fontWeight: 700,
-                fontFamily: "Roboto, sans-serif",
-              }}
-            >
-              Lucas Souza
-            </Typography>
-            {[
-              ["Home", <HomeIcon />],
-              ["Sobre", <PersonIcon />],
-              ["Projetos", <BusinessCenterIcon />],
-              ["Contato", <AlternateEmailIcon />],
-            ].map(([label, icon]) => (
-              <Button
-                color="inherit"
-                startIcon={icon}
-                sx={{
-                  mx: 1,
-                  "&:hover": {
-                    backgroundColor: "rgba(253, 253, 253, 0.1)",
-                  },
-                }}
-              >
-                {label}
-              </Button>
-            ))}
-          </Toolbar>
-        </AppBar>
+        <ResponsiveAppBar />
 
         <Container sx={{ pt: 12, pb: 6 }}>
           <Box
@@ -68,18 +24,31 @@ function App() {
               flexDirection: { xs: "column", md: "row" },
               alignItems: "center",
               justifyContent: "space-between",
-              gap: 6,
+              gap: { xs: 4, md: 6 },
               mt: 10,
             }}
           >
-            <Box sx={{ flex: 1 }}>
-              <Typography variant="h3" fontWeight="bold" gutterBottom>
+            <Box sx={{ flex: 1, textAlign: { xs: "center", md: "left" } }}>
+              <Typography
+                variant="h4"
+                fontWeight="bold"
+                gutterBottom
+                sx={{ fontSize: { xs: "2rem", md: "2.5rem" } }}
+              >
                 Olá! Eu sou Lucas Souza
               </Typography>
-              <Typography variant="h5" color="" gutterBottom>
+              <Typography
+                variant="h6"
+                gutterBottom
+                sx={{ fontSize: { xs: "1.25rem", md: "1.5rem" } }}
+              >
                 Desenvolvedor Front-End
               </Typography>
-              <Typography variant="body1" mt={2} sx={{ fontSize: "1.1rem" }}>
+              <Typography
+                variant="body1"
+                mt={2}
+                sx={{ fontSize: { xs: "1rem", md: "1.1rem" } }}
+              >
                 Estou em transição de carreira para a área de desenvolvimento.
                 Sou apaixonado por tecnologia, aprendizado contínuo e resolução
                 de problemas. Busco minha primeira oportunidade como
@@ -100,11 +69,16 @@ function App() {
               />
             </Box>
           </Box>
+
           <Typography
             variant="h6"
             align="center"
             mt={8}
-            sx={{ fontStyle: "italic" }}
+            sx={{
+              fontStyle: "italic",
+              fontSize: { xs: "1rem", md: "1.25rem" },
+              px: { xs: 2, md: 0 },
+            }}
           >
             "O sucesso é a soma de pequenos esforços repetidos dia após dia." —
             Robert Collier
@@ -113,13 +87,18 @@ function App() {
           <Divider sx={{ my: 8 }} />
 
           <Box textAlign="center">
-            <Typography variant="h5" fontWeight="bold" gutterBottom>
+            <Typography
+              variant="h5"
+              fontWeight="bold"
+              gutterBottom
+              sx={{ fontSize: { xs: "1.5rem", md: "2rem" } }}
+            >
               Habilidades Profissionais
             </Typography>
             <Box
               sx={{
                 backgroundColor: "#ffffff",
-                p: 4,
+                p: { xs: 2, md: 4 },
                 borderRadius: 2,
                 boxShadow: "0px 4px 16px rgba(0,0,0,0.1)",
                 mt: 4,
