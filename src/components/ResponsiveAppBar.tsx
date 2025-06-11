@@ -119,10 +119,14 @@ const ResponsiveAppBar = () => {
           onKeyDown={handleDrawerToggle}
         >
           <List>
-            {menuItems.map(({ label, icon }, index) => (
+            {menuItems.map(({ label, icon, target }, index) => (
               <ListItem key={index} disablePadding>
                 <ListItemButton
                   sx={{ borderBottom: "1px solid rgba(255, 255, 255, 0.2)" }}
+                  onClick={() => {
+                    handleScrollTo(target);
+                    setDrawerOpen(false);
+                  }}
                 >
                   <ListItemIcon sx={{ color: "#fff" }}>{icon}</ListItemIcon>
                   <ListItemText primary={label} />
