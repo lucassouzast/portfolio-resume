@@ -21,9 +21,9 @@ import { useTheme } from "@mui/material/styles";
 import { useState } from "react";
 
 const menuItems = [
-  { label: "Home", icon: <HomeIcon /> },
-  { label: "Projetos", icon: <BusinessCenterIcon /> },
-  { label: "Contato", icon: <AlternateEmailIcon /> },
+  { label: "Home", icon: <HomeIcon />, target: "home" },
+  { label: "Projetos", icon: <BusinessCenterIcon />, target: "projetos" },
+  { label: "Contato", icon: <AlternateEmailIcon />, target: "contato" },
 ];
 
 const ResponsiveAppBar = () => {
@@ -35,13 +35,20 @@ const ResponsiveAppBar = () => {
     setDrawerOpen(!drawerOpen);
   };
 
+  const handleScrollTo = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <>
       <AppBar
         position="fixed"
         color="primary"
         elevation={3}
-        sx={{ backgroundColor: " #283e51" }}
+        sx={{ background: "linear-gradient(to bottom, #111827, #0f172a)" }}
       >
         <Toolbar
           sx={{
@@ -70,24 +77,20 @@ const ResponsiveAppBar = () => {
             </Typography>
 
             {isMobile && (
-              <IconButton color="inherit" onClick={handleDrawerToggle} >
-                <MenuIcon sx={{ backgroundColor: " #283e51" }} />
+              <IconButton color="inherit" onClick={handleDrawerToggle}>
+                <MenuIcon sx={{ backgroundColor: "#283e51" }} />
               </IconButton>
             )}
           </Box>
 
           {!isMobile && (
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: { sm: "row" },
-              }}
-            >
-              {menuItems.map(({ label, icon }, index) => (
+            <Box sx={{ display: "flex", flexDirection: { sm: "row" } }}>
+              {menuItems.map(({ label, icon, target }, index) => (
                 <Button
                   key={index}
                   color="inherit"
                   startIcon={icon}
+                  onClick={() => handleScrollTo(target)}
                   sx={{
                     px: 2,
                     "&:hover": {
@@ -105,17 +108,23 @@ const ResponsiveAppBar = () => {
 
       <Drawer anchor="left" open={drawerOpen} onClose={handleDrawerToggle}>
         <Box
-          sx={{ width: 250 }}
+          sx={{
+            width: 250,
+            height: "100%",
+            background: "linear-gradient(45deg, #283e51, #485563)",
+            color: "#fff",
+          }}
           role="presentation"
           onClick={handleDrawerToggle}
           onKeyDown={handleDrawerToggle}
-            
         >
-          <List >
+          <List>
             {menuItems.map(({ label, icon }, index) => (
               <ListItem key={index} disablePadding>
-                <ListItemButton>
-                  <ListItemIcon>{icon}</ListItemIcon>
+                <ListItemButton
+                  sx={{ borderBottom: "1px solid rgba(255, 255, 255, 0.2)" }}
+                >
+                  <ListItemIcon sx={{ color: "#fff" }}>{icon}</ListItemIcon>
                   <ListItemText primary={label} />
                 </ListItemButton>
               </ListItem>

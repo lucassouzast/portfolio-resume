@@ -96,15 +96,19 @@ export function SkillsIcons() {
               alignItems: "center",
               justifyContent: "center",
               flexBasis: {
-                xs: "30%",  // ocupa 30% da largura no mobile (~3 por linha)
-                sm: "22%",  // 4 por linha no tablet
-                md: "15%",  // mais ícones por linha no desktop
+                xs: "30%",
+                sm: "22%",
+                md: "15%",
               },
+              background:
+                "linear-gradient(135deg, rgba(14, 19, 27, 0.8), rgba(15,23,42,0.8))",
+              backdropFilter: "blur(10px)",
               minWidth: 80,
               maxWidth: 120,
               aspectRatio: "1 / 1",
               borderRadius: 2,
-              backgroundColor: "#f9f9f9",
+              padding: 4,
+              border: "1px solid rgba(255, 255, 255, 0.1)",
               boxShadow: 1,
               transition: "transform 0.2s ease-in-out",
               "&:hover": {

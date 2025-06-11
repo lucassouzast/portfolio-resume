@@ -1,0 +1,119 @@
+import {
+  Box,
+  Typography,
+  Button,
+  Card,
+  CardContent,
+  CardMedia,
+  Stack,
+} from "@mui/material";
+import Todo from "../assets/ToDo.png";
+import Poupa from "../assets/PoupaMais.png";
+import JungleGame from "../assets/JungleGame.png";
+
+const projects = [
+  {
+    title: "Poupa+",
+    image: Poupa,
+    desc: "Aplicação de controle financeiro pessoal com React, TypeScript, Material UI e Node.js. Possui autenticação JWT e layout responsivo.",
+    github: "https://github.com/lucassouzast/PoupaMais",
+    demo: "https://dev-finance.onrender.com/login",
+  },
+  {
+    title: "To-Do List",
+    image: Todo,
+    desc: "Lista de tarefas com React e Material UI. Permite criar, editar e excluir tarefas com interface limpa e responsiva.",
+    github: "https://github.com/lucassouzast/to-do-list",
+    demo: "https://to-do-list-lucasst.vercel.app/",
+  },
+  {
+    title: "Jungle Game",
+    image: JungleGame,
+    desc: "Jogo da memória com tema de selva. Desenvolvido com React e Vite. Responsivo e divertido para testar a memória.",
+    github: "https://github.com/lucassouzast/jungle-game-memory",
+    demo: "https://jungle-game-memory.vercel.app/",
+  },
+];
+
+export function ProjectSection() {
+  return (
+    <Box sx={{ py: 6 }}>
+      <Box
+        sx={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          gap: 4,
+          px: 2,
+        }}
+      >
+        {projects.map((project) => (
+          <Card
+            key={project.title}
+            sx={{
+              width: 300,
+              bgcolor: "#1c1c24",
+              boxShadow: 3,
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              "&:hover": {
+                transform: "scale(1.02)",
+                boxShadow: 6,
+              },
+              transition: "all 0.3s ease",
+              
+              backdropFilter: "blur(10px)",
+              borderRadius: 2,
+              color: "white",
+              padding: 2,
+              border: "1px solid rgba(255, 255, 255, 0.1)",
+            }}
+          >
+            <CardMedia
+              component="img"
+              height="120"
+              image={project.image}
+              alt={project.title}
+              sx={{ objectFit: "contain", p: 2, bgcolor: "#283e51" }}
+            />
+            <CardContent
+              sx={{ flexGrow: 1, display: "flex", flexDirection: "column" }}
+            >
+              <Typography variant="h6" gutterBottom sx={{ color: "#fff" }}>
+                {project.title}
+              </Typography>
+              <Typography variant="body2" sx={{ color: "#aaa", minHeight: 60 }}>
+                {project.desc}
+              </Typography>
+
+              <Stack
+                direction={{ xs: "column" }}
+                spacing={1}
+                sx={{ mt: "auto", pt: 2 }}
+              >
+                <Button
+                  variant="contained"
+                  size="small"
+                  href={project.github}
+                  target="_blank"
+                >
+                  GitHub
+                </Button>
+                <Button
+                  variant="outlined"
+                  size="small"
+                  href={project.demo}
+                  target="_blank"
+                  sx={{ color: "#fff", borderColor: "#fff" }}
+                >
+                  Demo
+                </Button>
+              </Stack>
+            </CardContent>
+          </Card>
+        ))}
+      </Box>
+    </Box>
+  );
+}

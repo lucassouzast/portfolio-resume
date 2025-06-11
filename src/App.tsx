@@ -3,12 +3,15 @@ import devSvg from "./assets/Code typing-amico.svg";
 import { Divider, CssBaseline, Typography, Box } from "@mui/material";
 import { SkillsIcons } from "./components/Skills";
 import ResponsiveAppBar from "./components/ResponsiveAppBar";
+import { ProjectSection } from "./components/Projects";
+import Footer from "./components/Footer";
 
 function App() {
   return (
     <>
       <CssBaseline />
       <Box
+       id="home"
         sx={{
           background: "linear-gradient(45deg, #283e51, #485563)",
           minHeight: "100vh",
@@ -86,7 +89,7 @@ function App() {
 
           <Divider sx={{ my: 8 }} />
 
-          <Box textAlign="center">
+          <Box textAlign="center" id="skills">
             <Typography
               variant="h5"
               fontWeight="bold"
@@ -97,7 +100,9 @@ function App() {
             </Typography>
             <Box
               sx={{
-                backgroundColor: "#ffffff",
+                background:
+                "linear-gradient(35deg, rgba(30,41,59,0.8), rgba(15,23,42,0.8))",
+              backdropFilter: "blur(10px)",
                 p: { xs: 2, md: 4 },
                 borderRadius: 2,
                 boxShadow: "0px 4px 16px rgba(0,0,0,0.1)",
@@ -106,8 +111,34 @@ function App() {
             >
               <SkillsIcons />
             </Box>
+            <Typography
+              variant="h4"
+              align="center"
+              gutterBottom
+              sx={{ color: "#fff", fontWeight: "bold", mb: 4, mt: 4 }}
+              id="projetos"
+            >
+              Meus Projetos Recentes
+            </Typography>
+            <Box
+              sx={{
+                background:
+                "linear-gradient(35deg, rgba(30,41,59,0.8), rgba(15,23,42,0.8))",
+              backdropFilter: "blur(10px)",
+                py: 6,
+                px: 4,
+                borderRadius: 2,
+                color: "white",
+                p: { xs: 2, md: 4 },
+                boxShadow: "0px 4px 16px rgba(0,0,0,0.1)",
+                mt: 4,
+              }}
+            >
+              <ProjectSection />
+            </Box>
           </Box>
         </Container>
+        <Footer/>
       </Box>
     </>
   );
