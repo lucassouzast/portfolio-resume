@@ -18,7 +18,7 @@ export default function FooterSection() {
 
   return (
     <Box
-    id="contato"
+      id="contato"
       sx={{
         mt: 8,
         background: "linear-gradient(to bottom, #111827, #0f172a)",
@@ -31,11 +31,8 @@ export default function FooterSection() {
       <Typography variant="h4" fontWeight="bold" gutterBottom>
         Me encontre em
       </Typography>
-      <Typography variant="subtitle1">
-        Sinta-se livre para se conectar comigo
-      </Typography>
 
-      <Stack direction="row" spacing={3} justifyContent="center" mt={4}>
+      <Stack direction="row" spacing={3} justifyContent="center" >
         {socialLinks.map((link, index) => (
           <IconButton
             key={index}
@@ -58,6 +55,10 @@ export default function FooterSection() {
           </IconButton>
         ))}
       </Stack>
+
+      <Typography variant="subtitle1" sx={{mt: 2 }}>
+        Sinta-se livre para se conectar comigo.
+      </Typography>
 
       <Box
         sx={{
