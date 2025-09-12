@@ -11,8 +11,15 @@ import {
 import Todo from "../assets/ToDo.png";
 import Poupa from "../assets/PoupaMais.png";
 import JungleGame from "../assets/JungleGame.png";
+import Alfred from "../assets/Alfred.png";
 
 const projects = [
+  {
+    title: "Alfred Chat",
+    image: Alfred,
+    desc: "O projeto foi realizado como freela para uma empresa que oferece soluções de IA em atendimento automatizado para comércios de diferentes portes. Landing page em React e TypeScript, Styled Components para estilização e React-Slick para o carrossel. ",
+    demo: "https://alfredchat.com.br",
+  },
   {
     title: "Poupa+",
     image: Poupa,
@@ -42,18 +49,17 @@ export function ProjectSection() {
       <Grid
         container
         spacing={2}
-        direction={'row'}
-        justifyContent={'center'}
+        direction={"row"}
+        justifyContent={"center"}
         alignItems={"center"}
-
       >
         {projects.map((project) => (
-          <Grid size={{sm:12, md:6, lg:4}}  >
+          <Grid size={{ sm: 12, md: 6, lg: 4 }}>
             <Card
               key={project.title}
               sx={{
                 width: 300,
-                margin: 'auto',
+                margin: "auto",
                 height: 400,
                 bgcolor: "#1c1c24",
                 boxShadow: 3,
@@ -81,7 +87,13 @@ export function ProjectSection() {
                 sx={{ objectFit: "contain", p: 2, bgcolor: "#283e51" }}
               />
               <CardContent
-                sx={{ flexGrow: 1, display: "flex", flexDirection: "column", p:0,pt:2}}
+                sx={{
+                  flexGrow: 1,
+                  display: "flex",
+                  flexDirection: "column",
+                  p: 0,
+                  pt: 2,
+                }}
               >
                 <Typography variant="h6" gutterBottom sx={{ color: "#fff" }}>
                   {project.title}
@@ -96,25 +108,39 @@ export function ProjectSection() {
                 <Stack
                   direction={{ xs: "column" }}
                   spacing={1}
-                  sx={{ mt: "auto", pt: 2 }}
+                  sx={{ mt:"auto",pt: 2 }}
                 >
-                  <Button
-                    variant="contained"
-                    size="small"
-                    href={project.github}
-                    target="_blank"
-                  >
-                    GitHub
-                  </Button>
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    href={project.demo}
-                    target="_blank"
-                    sx={{ color: "#fff", borderColor: "#fff" }}
-                  >
-                    Demo
-                  </Button>
+                  {project.github ? (
+                    <>
+                      <Button
+                        variant="contained"
+                        size="small"
+                        href={project.github}
+                        target="_blank"
+                      >
+                        GitHub
+                      </Button>
+
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        href={project.demo}
+                        target="_blank"
+                        sx={{ color: "#fff", borderColor: "#fff" }}
+                      >
+                        Demo
+                      </Button>
+                    </>
+                  ) : (
+                    <Button
+                      variant="contained"
+                      size="small"
+                      href={project.demo}
+                      target="_blank"
+                    >
+                      Link
+                    </Button>
+                  )}
                 </Stack>
               </CardContent>
             </Card>
