@@ -12,6 +12,7 @@ import Todo from "../assets/ToDo.png";
 import Poupa from "../assets/PoupaMais.png";
 import JungleGame from "../assets/JungleGame.png";
 import Alfred from "../assets/Alfred.png";
+import JlSolutec from "../assets/JlSolutec.png";
 
 const learningProjects = [
     {
@@ -31,6 +32,12 @@ const learningProjects = [
 ];
 
 const completedProjects = [
+    {
+        title: "JL Solutec",
+        image: JlSolutec,
+        desc: "O projeto realizado para uma empresa que fornece soluções prediais. Foi realizado configuração de emails e hospedagem, foi utilizado emailjs para recebimento de contato de clientes e swipper para o carrossel das empresas parceiras.",
+        demo: "https://jlsolutec.com.br"
+    },
     {
         title: "Alfred Chat",
         image: Alfred,
