@@ -49,7 +49,7 @@ const completedProjects = [
         image: Poupa,
         desc: "Aplicação de controle financeiro pessoal com React, TypeScript, Material UI e Node.js. Possui autenticação JWT e layout responsivo.",
         github: "https://github.com/lucassouzast/PoupaMais",
-        demo: "https://dev-finance.onrender.com/login",
+        demo: "https://poupamais.onrender.com",
     },
 ];
 
