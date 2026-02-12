@@ -4,7 +4,7 @@ import { Suspense, lazy } from "react";
 import HomePage from "./pages/HomePage"; 
 import Loading from "./components/Loading";
 
-const AdminPanel = lazy(() => import("./components/AdminPanel"));
+const AdminPanelPage = lazy(() => import("./pages/AdminPanelPage"));
 
 function App() {
   return (
@@ -14,7 +14,7 @@ function App() {
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/painel" element={<AdminPanel />} />
+            <Route path="/painel" element={<AdminPanelPage />} />
           </Routes>
         </Suspense>
       </Router>
