@@ -28,7 +28,6 @@ const AdminPanel = () => {
 
   const [projects, setProjects] = useState([]);
 
-
   useEffect(() => {
     if (!token) {
       setProjects([]);
@@ -400,7 +399,6 @@ const AdminPanel = () => {
                 label="URL online"
                 value={liveUrl}
                 onChange={(e) => setLiveUrl(e.target.value)}
-                required
                 fullWidth
                 sx={{
                   "& .MuiInputBase-input": { color: "#ffffff" },
