@@ -1,15 +1,36 @@
 import {
     Box,
     Typography,
-    Button,
     Card,
     CardContent,
-    CardMedia,
     Stack,
     Grid,
     Skeleton,
 } from "@mui/material";
 import { useEffect, useState } from "react";
+import { ListProjectsService } from "../services/portfolioApi";
+import ProjectCard from "./ProjectCard";
+
+const projectsContainerSx = {
+    py: 3,
+    px: 6,
+    borderRadius: 2,
+    position: "relative",
+    "&::before": {
+        content: '""',
+        position: "absolute",
+        inset: 0,
+        borderRadius: 2,
+        padding: "1px",
+        background:
+            "linear-gradient(120deg, #283e51 40%, #f97316 60%, #ef4444 100%)",
+        WebkitMask:
+            "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+        WebkitMaskComposite: "xor",
+        maskComposite: "exclude",
+        pointerEvents: "none",
+    },
+} as const;
 
 
 interface Project {
@@ -36,8 +57,8 @@ export function ProjectSection() {
     useEffect(() => {
   const fetchProjects = async () => {
     try {
-      const res = await fetch("https://portfolio-api-fs6p.onrender.com/projects");
-      const data: Project[] = await res.json();
+            const response = await ListProjectsService();
+            const data: Project[] = response.data as Project[];
             const sorted = [...data].sort(
                 (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
             );
@@ -57,10 +78,10 @@ export function ProjectSection() {
 
     if (loading) {
         return (
-            <Box sx={{ py: 3 }} id="projects">
+            <Box sx={projectsContainerSx} id="projects">
                 <Box mb={2} textAlign="center" width="100%">
                     <Typography variant="h4" fontWeight="bold">
-                        Projetos Principais
+                        Trabalhos Realizados
                     </Typography>
                 </Box>
                 <Grid
@@ -71,7 +92,7 @@ export function ProjectSection() {
                     alignItems={"center"}
                 >
                     {loadingCards.map((_, index) => (
-                        <Grid key={`completed-skeleton-${index}`} size={{ sm: 12, md: 6, lg: 4 }}>
+                        <Grid key={`completed-skeleton-${index}`} size={{ xs: 12, sm: 6, md: 4, lg: 4 }}>
                             <Card
                                 sx={{
                                     width: 300,
@@ -150,7 +171,7 @@ export function ProjectSection() {
                     alignItems={"center"}
                 >
                     {loadingCards.map((_, index) => (
-                        <Grid key={`learning-skeleton-${index}`} size={{ sm: 12, md: 6, lg: 4 }}>
+                        <Grid key={`learning-skeleton-${index}`} size={{ xs: 12, sm: 6, md: 4, lg: 4 }}>
                             <Card
                                 sx={{
                                     width: 300,
@@ -220,7 +241,7 @@ export function ProjectSection() {
     }
 
     return (
-        <Box sx={{ py: 3 }} id="projects">
+        <Box sx={projectsContainerSx} id="projects">
             <Grid
                 container
                 spacing={2}
@@ -230,113 +251,12 @@ export function ProjectSection() {
             >
                 <Box mb={2} textAlign="center" width="100%">
                     <Typography variant="h4" fontWeight="bold">
-                        Projetos Principais
+                        Trabalhos Realizados
                     </Typography>
                 </Box>
                 {completedProjects.map((project) => (
-                    <Grid key={project._id} size={{ sm: 12, md: 6, lg: 4 }}>
-                        <Card
-                            sx={{
-                                width: 300,
-                                margin: "auto",
-                                height: 400,
-                                bgcolor: "#1c1c24",
-                                boxShadow: 3,
-                                display: "flex",
-                                flexDirection: "column",
-                                justifyContent: "space-between",
-                                "&:hover": {
-                                    transform: "scale(1.02)",
-                                    boxShadow: 6,
-                                },
-                                transition: "all 0.3s ease",
-
-                                backdropFilter: "blur(10px)",
-                                borderRadius: 2,
-                                color: "white",
-                                padding: 2,
-                                border: "1px solid rgba(255, 255, 255, 0.1)",
-                            }}
-                        >
-                            <CardMedia
-                                component="img"
-                                height="120"
-                                image={project.image}
-                                alt={project.title}
-                                sx={{
-                                    objectFit: "contain",
-                                    p: 2,
-                                    bgcolor: "#283e51",
-                                }}
-                            />
-                            <CardContent
-                                sx={{
-                                    flexGrow: 1,
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    p: 0,
-                                    pt: 2,
-                                }}
-                            >
-                                <Typography
-                                    variant="h6"
-                                    gutterBottom
-                                    sx={{ color: "#fff" }}
-                                >
-                                    {project.title}
-                                </Typography>
-                                <Typography
-                                    variant="body2"
-                                    sx={{ color: "#aaa", minHeight: 60 }}
-                                >
-                                    {project.description}
-                                </Typography>
-
-                                <Stack
-                                    direction={{ xs: "column" }}
-                                    spacing={1}
-                                    sx={{ mt: "auto", pt: 2 }}
-                                >
-                                    {project.githubLink ? (
-                                        <>
-                                            <Button
-                                                variant="contained"
-                                                size="small"
-                                                href={project.githubLink}
-                                                target="_blank"
-                                            >
-                                                GitHub
-                                            </Button>
-                                            {project.liveUrl && (
-                                                <Button
-                                                    variant="outlined"
-                                                    size="small"
-                                                    href={project.liveUrl}
-                                                    target="_blank"
-                                                    sx={{
-                                                        color: "#fff",
-                                                        borderColor: "#fff",
-                                                    }}
-                                                >
-                                                    Demo
-                                                </Button>
-                                            )}
-                                        </>
-                                    ) : (
-                                        project.liveUrl && (
-                                            <Button
-                                                variant="contained"
-                                                size="small"
-                                                href={project.liveUrl}
-                                                target="_blank"
-                                            >
-                                                Link
-                                            </Button>
-                                        )
-                                    )}
-                                </Stack>
-                            </CardContent>
-                        </Card>
+                    <Grid key={project._id} size={{ xs: 12, sm: 6, md: 4, lg: 4 }}>
+                        <ProjectCard project={project} />
                     </Grid>
                 ))}
 
@@ -356,110 +276,8 @@ export function ProjectSection() {
                     </Typography>
                 </Box>
                 {learningProjects.map((project) => (
-                    <Grid key={project._id} size={{ sm: 12, md: 6, lg: 4 }}>
-                        <Card
-                            sx={{
-                                width: 300,
-                                margin: "auto",
-                                height: 400,
-                                bgcolor: "#1c1c24",
-                                boxShadow: 3,
-                                display: "flex",
-                                flexDirection: "column",
-                                justifyContent: "space-between",
-                                "&:hover": {
-                                    transform: "scale(1.02)",
-                                    boxShadow: 6,
-                                },
-                                transition: "all 0.3s ease",
-
-                                backdropFilter: "blur(10px)",
-                                borderRadius: 2,
-                                color: "white",
-                                padding: 2,
-                                border: "1px solid rgba(255, 255, 255, 0.1)",
-                            }}
-                        >
-                            <CardMedia
-                                component="img"
-                                height="120"
-                                image={project.image}
-                                alt={project.title}
-                                sx={{
-                                    objectFit: "contain",
-                                    p: 2,
-                                    bgcolor: "#283e51",
-                                }}
-                            />
-                            <CardContent
-                                sx={{
-                                    flexGrow: 1,
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    p: 0,
-                                    pt: 2,
-                                }}
-                            >
-                                <Typography
-                                    variant="h6"
-                                    gutterBottom
-                                    sx={{ color: "#fff" }}
-                                >
-                                    {project.title}
-                                </Typography>
-                                <Typography
-                                    variant="body2"
-                                    sx={{ color: "#aaa", minHeight: 60 }}
-                                >
-                                    {project.description}
-                                </Typography>
-
-                                <Stack
-                                    direction={{ xs: "column" }}
-                                    spacing={1}
-                                    sx={{ mt: "auto", pt: 2 }}
-                                >
-                                    {project.githubLink ? (
-                                        <>
-                                            <Button
-                                                variant="contained"
-                                                size="small"
-                                                href={project.githubLink}
-                                                target="_blank"
-                                            >
-                                                GitHub
-                                            </Button>
-
-                                            {project.liveUrl && (
-                                                <Button
-                                                    variant="outlined"
-                                                    size="small"
-                                                    href={project.liveUrl}
-                                                    target="_blank"
-                                                    sx={{
-                                                        color: "#fff",
-                                                        borderColor: "#fff",
-                                                    }}
-                                                >
-                                                    Demo
-                                                </Button>
-                                            )}
-                                        </>
-                                    ) : (
-                                        project.liveUrl && (
-                                            <Button
-                                                variant="contained"
-                                                size="small"
-                                                href={project.liveUrl}
-                                                target="_blank"
-                                            >
-                                                Link
-                                            </Button>
-                                        )
-                                    )}
-                                </Stack>
-                            </CardContent>
-                        </Card>
+                    <Grid key={project._id} size={{ xs: 12, sm: 6, md: 4, lg: 4 }}>
+                        <ProjectCard project={project} />
                     </Grid>
                 ))}
 
