@@ -307,29 +307,32 @@ export function ProjectSection() {
                                             >
                                                 GitHub
                                             </Button>
-
+                                            {project.liveUrl && (
+                                                <Button
+                                                    variant="outlined"
+                                                    size="small"
+                                                    href={project.liveUrl}
+                                                    target="_blank"
+                                                    sx={{
+                                                        color: "#fff",
+                                                        borderColor: "#fff",
+                                                    }}
+                                                >
+                                                    Demo
+                                                </Button>
+                                            )}
+                                        </>
+                                    ) : (
+                                        project.liveUrl && (
                                             <Button
-                                                variant="outlined"
+                                                variant="contained"
                                                 size="small"
                                                 href={project.liveUrl}
                                                 target="_blank"
-                                                sx={{
-                                                    color: "#fff",
-                                                    borderColor: "#fff",
-                                                }}
                                             >
-                                                Demo
+                                                Link
                                             </Button>
-                                        </>
-                                    ) : (
-                                        <Button
-                                            variant="contained"
-                                            size="small"
-                                            href={project.liveUrl}
-                                            target="_blank"
-                                        >
-                                            Link
-                                        </Button>
+                                        )
                                     )}
                                 </Stack>
                             </CardContent>
@@ -427,28 +430,32 @@ export function ProjectSection() {
                                                 GitHub
                                             </Button>
 
+                                            {project.liveUrl && (
+                                                <Button
+                                                    variant="outlined"
+                                                    size="small"
+                                                    href={project.liveUrl}
+                                                    target="_blank"
+                                                    sx={{
+                                                        color: "#fff",
+                                                        borderColor: "#fff",
+                                                    }}
+                                                >
+                                                    Demo
+                                                </Button>
+                                            )}
+                                        </>
+                                    ) : (
+                                        project.liveUrl && (
                                             <Button
-                                                variant="outlined"
+                                                variant="contained"
                                                 size="small"
                                                 href={project.liveUrl}
                                                 target="_blank"
-                                                sx={{
-                                                    color: "#fff",
-                                                    borderColor: "#fff",
-                                                }}
                                             >
-                                                Demo
+                                                Link
                                             </Button>
-                                        </>
-                                    ) : (
-                                        <Button
-                                            variant="contained"
-                                            size="small"
-                                            href={project.liveUrl}
-                                            target="_blank"
-                                        >
-                                            Link
-                                        </Button>
+                                        )
                                     )}
                                 </Stack>
                             </CardContent>
