@@ -78,7 +78,7 @@ export function ProjectSection() {
 
     if (loading) {
         return (
-            <Box sx={projectsContainerSx} id="projects">
+            <Box sx={projectsContainerSx} >
                 <Box mb={2} textAlign="center" width="100%">
                     <Typography variant="h4" fontWeight="bold">
                         Trabalhos Realizados
@@ -241,7 +241,7 @@ export function ProjectSection() {
     }
 
     return (
-        <Box sx={projectsContainerSx} id="projects">
+        <Box sx={projectsContainerSx}>
             <Grid
                 container
                 spacing={2}

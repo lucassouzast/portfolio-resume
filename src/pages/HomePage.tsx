@@ -162,12 +162,12 @@ function App() {
             <Box
               sx={{
                 ...glassPanelSx,
-                py: 6,
+                py: 16,
                 px: 4,
                 color: "white",
-                p: { xs: 2.5, md: 4 },
                 mt: 4,
               }}
+              id="projects"
             >
               <ProjectSection />
             </Box>

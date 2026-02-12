@@ -22,7 +22,7 @@ import { useState } from "react";
 
 const menuItems = [
   { label: "Home", icon: <HomeIcon />, target: "home" },
-  { label: "Projetos", icon: <BusinessCenterIcon />, target: "projetos" },
+  { label: "Projetos", icon: <BusinessCenterIcon />, target: "projects" },
   { label: "Contato", icon: <AlternateEmailIcon />, target: "contato" },
 ];
 
