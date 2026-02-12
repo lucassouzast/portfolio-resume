@@ -56,6 +56,7 @@ const ResponsiveAppBar = () => {
             alignItems: { xs: "flex-start", sm: "center" },
             width: "100%",
             pt: 1,
+            px: { xs: 2, md: 8 },
           }}
         >
           <Box
