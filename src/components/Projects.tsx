@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+﻿import { Box } from "@mui/material";
 import { useEffect, useState } from "react";
 import { ListProjectsService, type Project } from "../services/portfolioApi";
 import ProjectDetailsDialog from "./projects/ProjectDetailsDialog";
@@ -8,7 +8,7 @@ import ProjectsLoadingState from "./projects/ProjectsLoadingState";
 
 const projectsContainerSx = {
   py: 3,
-  px: 0,
+  px: 3,
   borderRadius: 2,
   position: "relative",
   "&::before": {
