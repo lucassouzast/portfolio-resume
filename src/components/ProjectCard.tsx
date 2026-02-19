@@ -12,12 +12,16 @@ export type ProjectCardData = {
 
 type Props = {
   project: ProjectCardData;
+  maxWidth?: number | string;
 };
 
-const ProjectCard = ({ project }: Props) => {
+const ProjectCard = ({ project, maxWidth }: Props) => {
   return (
     <Paper
       sx={{
+        width: "100%",
+        maxWidth: maxWidth ?? 360,
+        mx: "auto",
         p: 2.5,
         height: 460,
         display: "flex",
