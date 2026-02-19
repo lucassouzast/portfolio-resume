@@ -130,13 +130,45 @@ const ProjectDetailsDialog = ({ project, open, onClose, onOpenGalleryViewer }: P
                   rel="noreferrer"
                   variant="contained"
                   sx={{
+                    position: "relative",
+                    overflow: "hidden",
                     textTransform: "none",
                     fontWeight: 700,
                     flex: { xs: "1 1 100%", sm: "1 1 auto" },
                     background: "linear-gradient(120deg, #f97316 0%, #ef4444 100%)",
+                    transition:
+                      "transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease",
+                    boxShadow: "0 10px 24px rgba(239, 68, 68, 0.28)",
+                    "&::before": {
+                      content: '""',
+                      position: "absolute",
+                      top: 0,
+                      left: "-35%",
+                      width: "30%",
+                      height: "100%",
+                      background:
+                        "linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.45) 50%, rgba(255,255,255,0) 100%)",
+                      transform: "skewX(-18deg)",
+                      transition: "left 0.45s ease",
+                    },
+                    "&:hover": {
+                      transform: "translateY(-2px) scale(1.02)",
+                      filter: "brightness(1.06)",
+                      boxShadow: "0 16px 32px rgba(239, 68, 68, 0.38)",
+                      "&::before": {
+                        left: "120%",
+                      },
+                    },
+                    "&:active": {
+                      transform: "translateY(0) scale(0.99)",
+                    },
+                    "&:focus-visible": {
+                      outline: "2px solid rgba(255,255,255,0.9)",
+                      outlineOffset: 2,
+                    },
                   }}
                 >
-                  Ver Projeto
+                  Ir ao site
                 </Button>
               )}
               {project?.githubLink && (

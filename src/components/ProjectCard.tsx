@@ -19,6 +19,7 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
   return (
     <Paper
       sx={{
+        position: "relative",
         width: "100%",
         maxWidth: maxWidth ?? 360,
         mx: "auto",
@@ -27,13 +28,42 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
+        cursor: "pointer",
         background:
           "linear-gradient(160deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.92))",
         border: "1px solid rgba(99, 102, 241, 0.25)",
-        transition: "transform 0.2s ease, box-shadow 0.2s ease",
+        transition: "transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease",
+        "&::before": {
+          content: '""',
+          position: "absolute",
+          inset: 0,
+          borderRadius: 2,
+          pointerEvents: "none",
+          opacity: 0,
+          transition: "opacity 0.24s ease",
+          background:
+            "radial-gradient(500px 120px at 50% -10%, rgba(251, 146, 60, 0.22), transparent 60%)",
+        },
         "&:hover": {
-          transform: "translateY(-4px)",
-          boxShadow: "0 16px 40px rgba(15, 23, 42, 0.55)",
+          transform: "translateY(-6px)",
+          borderColor: "rgba(251, 146, 60, 0.45)",
+          boxShadow: "0 18px 46px rgba(15, 23, 42, 0.62)",
+          "&::before": {
+            opacity: 1,
+          },
+          "& .project-image": {
+            transform: "scale(1.04)",
+          },
+          "& .project-title": {
+            color: "#fef3c7",
+          },
+          "& .project-chip": {
+            backgroundColor: "rgba(251, 146, 60, 0.2)",
+            borderColor: "rgba(251, 146, 60, 0.42)",
+          },
+        },
+        "&:active": {
+          transform: "translateY(-2px)",
         },
       }}
     >
@@ -52,11 +82,13 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
             component="img"
             src={project.image}
             alt={project.title}
+            className="project-image"
             sx={{
               width: "100%",
               height: "100%",
               objectFit: "cover",
               display: "block",
+              transition: "transform 0.32s ease",
             }}
           />
         </Box>
@@ -79,7 +111,11 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
           },
         }}
       >
-        <Typography variant="h6" sx={{ fontWeight: 700, color: "#ffffff" }}>
+        <Typography
+          variant="h6"
+          className="project-title"
+          sx={{ fontWeight: 700, color: "#ffffff", transition: "color 0.24s ease" }}
+        >
           {project.title}
         </Typography>
         <Typography sx={{ color: "#ffffff", mt: 0.5 }}>
@@ -91,6 +127,7 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
             {project.technologies.map((tech, index) => (
               <Box
                 key={`${project._id ?? project.title}-tech-${index}`}
+                className="project-chip"
                 sx={{
                   px: 1.2,
                   py: 0.4,
@@ -99,6 +136,7 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
                   border: "1px solid rgba(99, 102, 241, 0.35)",
                   fontSize: 12,
                   color: "#ffffff",
+                  transition: "background-color 0.24s ease, border-color 0.24s ease",
                 }}
               >
                 {tech}
@@ -111,10 +149,6 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
       <Box sx={{ mt: 2, display: "flex", gap: { xs: 1, sm: 1.5 }, flexWrap: "wrap" }}>
         {project.liveUrl && (
           <Button
-            component="a"
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer"
             variant="contained"
             sx={{
               textTransform: "none",
