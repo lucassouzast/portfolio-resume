@@ -108,7 +108,7 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
         )}
       </Box>
 
-      <Box sx={{ mt: 2, display: "flex", gap: 1.5, flexWrap: "wrap" }}>
+      <Box sx={{ mt: 2, display: "flex", gap: { xs: 1, sm: 1.5 }, flexWrap: "wrap" }}>
         {project.liveUrl && (
           <Button
             component="a"
@@ -119,6 +119,10 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
             sx={{
               textTransform: "none",
               fontWeight: 700,
+              fontSize: { xs: "0.78rem", sm: "0.875rem" },
+              px: { xs: 1.2, sm: 1.8 },
+              py: { xs: 0.4, sm: 0.7 },
+              minHeight: { xs: 30, sm: 36 },
               background: "linear-gradient(120deg, #fb923c 0%, #f43f5e 100%)",
               "&:hover": {
                 background: "linear-gradient(120deg, #f97316 0%, #ef4444 100%)",
@@ -126,7 +130,7 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
               },
             }}
           >
-            Adicionar Projeto
+            Ver Projeto
           </Button>
         )}
         {project.githubLink && (
@@ -139,6 +143,10 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
             sx={{
               textTransform: "none",
               fontWeight: 700,
+              fontSize: { xs: "0.78rem", sm: "0.875rem" },
+              px: { xs: 1.2, sm: 1.8 },
+              py: { xs: 0.4, sm: 0.7 },
+              minHeight: { xs: 30, sm: 36 },
               color: "#e2e8f0",
               borderColor: "rgba(226, 232, 240, 0.35)",
             }}
