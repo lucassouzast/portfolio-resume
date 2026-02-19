@@ -1,4 +1,4 @@
-import Container from "@mui/material/Container";
+﻿import Container from "@mui/material/Container";
 import devSvg from "../assets/code_typing-amico.svg";
 import { Divider, CssBaseline, Typography, Box } from "@mui/material";
 import { TypeAnimation } from "react-type-animation";
@@ -39,7 +39,7 @@ function App() {
         <ParticlesBackground />
         <ResponsiveAppBar />
 
-        <Container sx={{ pt: 12, pb: 6, position: "relative", zIndex: 1 }}>
+        <Container sx={{ position: "relative", zIndex: 1 }}>
           <Box
             sx={{
               display: "flex",
@@ -135,8 +135,8 @@ function App() {
               px: { xs: 2, md: 0 },
             }}
           >
-            "O sucesso é a soma de pequenos esforços repetidos dia após dia." —
-            Robert Collier
+            "O sucesso é a soma de pequenos esforços repetidos dia após dia."
+            — Robert Collier
           </Typography>
 
           <Divider sx={{ my: 8 }} />
@@ -162,8 +162,8 @@ function App() {
             <Box
               sx={{
                 ...glassPanelSx,
-                py: 16,
-                px: 4,
+                py: { xs: 8, md: 16 },
+                px: 0,
                 color: "white",
                 mt: 4,
               }}

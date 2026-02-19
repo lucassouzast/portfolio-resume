@@ -75,60 +75,103 @@ const skills = [
 ];
 
 export function SkillsIcons() {
+  const marqueeSkills = [...skills, ...skills];
+
   return (
     <Box
       sx={{
-        display: "flex",
-        flexWrap: "wrap",
-        justifyContent: "center",
-        gap: { xs: 2, sm: 3, md: 4 },
         mt: 4,
+        position: "relative",
       }}
     >
-      {skills.map((skill) => (
-        <Tooltip title={skill.alt} key={skill.alt}>
-          <Link
-            href={skill.href}
-            target="_blank"
-            rel="noreferrer"
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexBasis: {
-                xs: "30%",
-                sm: "22%",
-                md: "15%",
-              },
-              background:
-                "linear-gradient(135deg, rgba(14, 19, 27, 0.8), rgba(15,23,42,0.8))",
-              backdropFilter: "blur(10px)",
-              minWidth: 80,
-              maxWidth: 120,
-              aspectRatio: "1 / 1",
-              borderRadius: 2,
-              padding: 4,
-              border: "1px solid rgba(255, 255, 255, 0.1)",
-              boxShadow: 1,
-              transition: "transform 0.2s ease-in-out",
-              "&:hover": {
-                transform: "scale(1.05)",
-                boxShadow: 4,
-              },
-            }}
-          >
-            <Box
-              component="img"
-              src={skill.src}
-              alt={skill.alt}
-              sx={{
-                width: { xs: 60, sm: 50, md: 60 },
-                height: "auto",
-              }}
-            />
-          </Link>
-        </Tooltip>
-      ))}
+      <Box
+        sx={{
+          width: "100%",
+          overflow: "hidden",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+          maskImage:
+            "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "stretch",
+            width: "max-content",
+            gap: { xs: 2, sm: 3, md: 4 },
+            animation: "skillsMarquee 38s linear infinite",
+            "@keyframes skillsMarquee": {
+              "0%": { transform: "translateX(0)" },
+              "100%": { transform: "translateX(-50%)" },
+            },
+          }}
+        >
+          {marqueeSkills.map((skill, index) => (
+            <Tooltip title={skill.alt} key={`${skill.alt}-${index}`}>
+              <Link
+                href={skill.href}
+                target="_blank"
+                rel="noreferrer"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flex: "0 0 auto",
+                  width: { xs: 88, sm: 104, md: 120 },
+                  height: { xs: 88, sm: 104, md: 120 },
+                  background:
+                    "linear-gradient(135deg, rgba(14, 19, 27, 0.8), rgba(15,23,42,0.8))",
+                  backdropFilter: "blur(10px)",
+                  borderRadius: 2,
+                  padding: 2.2,
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  boxShadow: 1,
+                  transition: "transform 0.2s ease-in-out",
+                  "&:hover": {
+                    transform: "scale(1.05)",
+                    boxShadow: 4,
+                  },
+                }}
+              >
+                <Box
+                  component="img"
+                  src={skill.src}
+                  alt={skill.alt}
+                  sx={{
+                    width: "100%",
+                    maxWidth: { xs: 56, sm: 64, md: 72 },
+                    height: "auto",
+                  }}
+                />
+              </Link>
+            </Tooltip>
+          ))}
+        </Box>
+      </Box>
+      <Box
+        sx={{
+          mt: 1.5,
+          display: "flex",
+          justifyContent: "center",
+        }}
+      >
+        <Box
+          sx={{
+            width: 136,
+            height: 3,
+            borderRadius: 999,
+            background:
+              "linear-gradient(90deg, rgba(249,115,22,0.2), rgba(249,115,22,0.95), rgba(249,115,22,0.2))",
+            animation: "skillsPulse 2.2s ease-in-out infinite",
+            "@keyframes skillsPulse": {
+              "0%": { opacity: 0.6, transform: "scaleX(0.9)" },
+              "50%": { opacity: 1, transform: "scaleX(1)" },
+              "100%": { opacity: 0.6, transform: "scaleX(0.9)" },
+            },
+          }}
+        />
+      </Box>
     </Box>
   );
 }
