@@ -1,4 +1,4 @@
-import { Box, Paper, Typography } from "@mui/material";
+import { Box, Button, Paper, Typography } from "@mui/material";
 
 export type ProjectCardData = {
   _id?: string;
@@ -108,26 +108,43 @@ const ProjectCard = ({ project, maxWidth }: Props) => {
         )}
       </Box>
 
-      <Box sx={{ mt: 2, display: "flex", gap: 2, flexWrap: "wrap" }}>
+      <Box sx={{ mt: 2, display: "flex", gap: 1.5, flexWrap: "wrap" }}>
         {project.liveUrl && (
-          <a
+          <Button
+            component="a"
             href={project.liveUrl}
             target="_blank"
             rel="noreferrer"
-            style={{ color: "#ffffff", fontWeight: 600 }}
+            variant="contained"
+            sx={{
+              textTransform: "none",
+              fontWeight: 700,
+              background: "linear-gradient(120deg, #fb923c 0%, #f43f5e 100%)",
+              "&:hover": {
+                background: "linear-gradient(120deg, #f97316 0%, #ef4444 100%)",
+                boxShadow: "0 12px 30px rgba(239, 68, 68, 0.4)",
+              },
+            }}
           >
-            Live
-          </a>
+            Adicionar Projeto
+          </Button>
         )}
         {project.githubLink && (
-          <a
+          <Button
+            component="a"
             href={project.githubLink}
             target="_blank"
             rel="noreferrer"
-            style={{ color: "#ffffff", fontWeight: 600 }}
+            variant="outlined"
+            sx={{
+              textTransform: "none",
+              fontWeight: 700,
+              color: "#e2e8f0",
+              borderColor: "rgba(226, 232, 240, 0.35)",
+            }}
           >
             GitHub
-          </a>
+          </Button>
         )}
       </Box>
     </Paper>
