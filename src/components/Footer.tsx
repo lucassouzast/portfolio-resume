@@ -1,4 +1,4 @@
-import { Box, Typography, IconButton, Stack } from "@mui/material";
+﻿import { Box, Typography, IconButton, Stack } from "@mui/material";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LinkedInIcon from "@mui/icons-material/LinkedIn";
 import InstagramIcon from "@mui/icons-material/Instagram";
@@ -20,9 +20,9 @@ export default function FooterSection() {
     <Box
       id="contato"
       sx={{
-        mt: 8,
         background: "linear-gradient(to bottom, #111827, #0f172a)",
         py: 6,
+        px: { xs: 2, md: 8 },
         color: "#e5e7eb",
         textAlign: "center",
         position: "relative",
@@ -32,7 +32,7 @@ export default function FooterSection() {
         Me encontre em
       </Typography>
 
-      <Stack direction="row" spacing={3} justifyContent="center" >
+      <Stack direction="row" spacing={3} justifyContent="center">
         {socialLinks.map((link, index) => (
           <IconButton
             key={index}
@@ -56,7 +56,7 @@ export default function FooterSection() {
         ))}
       </Stack>
 
-      <Typography variant="subtitle1" sx={{mt: 2 }}>
+      <Typography variant="subtitle1" sx={{ mt: 2 }}>
         Sinta-se livre para se conectar comigo.
       </Typography>
 
@@ -68,7 +68,6 @@ export default function FooterSection() {
           fontSize: 14,
           display: "flex",
           justifyContent: "space-between",
-          px: { xs: 2, md: 8 },
           flexWrap: "wrap",
         }}
       >
