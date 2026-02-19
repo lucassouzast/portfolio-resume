@@ -501,7 +501,7 @@ const AdminPanelPage = () => {
               variant="contained"
               onClick={handleOpenCreateModal}
               sx={primaryGradientButtonSx}
-              disabled={projectActionLoading || submitLoading || uploadLoading}
+              disabled={submitLoading || uploadLoading}
             >
               Adicionar Projeto
             </Button>
