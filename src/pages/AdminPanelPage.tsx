@@ -916,7 +916,7 @@ const AdminPanelPage = () => {
                   onClick={() => handleSelectProject(project._id)}
                   sx={{ cursor: "pointer" }}
                 >
-                  <ProjectCard project={project}/>
+                  <ProjectCard project={project} maxWidth="100%" />
                 </Box>
               </Box>
             ))}
