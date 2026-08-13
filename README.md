@@ -1,54 +1,97 @@
-# React + TypeScript + Vite
+# Portfólio — Lucas Pereira de Souza
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfólio profissional desenvolvido para apresentar minha trajetória, stack, experiências e projetos como **Desenvolvedor Full Stack**.
 
-Currently, two official plugins are available:
+Este repositório contém o front-end da aplicação.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Aplicação
 
-## Expanding the ESLint configuration
+https://lucassouzast.onrender.com/
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Funcionalidades
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- Página pública de apresentação profissional
+- Exibição de projetos
+- Integração com API própria
+- Painel administrativo
+- Navegação com React Router
+- Interface responsiva
+- Animações e elementos visuais interativos
+- Consumo de dados com Axios
+
+## Tecnologias
+
+- React
+- TypeScript
+- Vite
+- Material UI
+- Emotion
+- React Router
+- Axios
+- tsParticles
+- React Type Animation
+- ESLint
+
+## Estrutura
+
+```text
+src/
+├── assets/
+├── components/
+├── pages/
+│   ├── HomePage.tsx
+│   └── AdminPanelPage.tsx
+├── services/
+├── App.tsx
+├── main.tsx
+└── styles.css
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Arquitetura
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```text
+portfolio-resume
+      │
+      │ HTTP / REST
+      ▼
+portfolio-api
+      │
+      ├── MongoDB
+      └── Cloudinary
 ```
+
+O front-end consome uma API própria responsável pelo gerenciamento dos projetos exibidos no portfólio.
+
+## Painel administrativo
+
+O projeto possui uma área administrativa utilizada para gerenciamento do conteúdo exibido no portfólio.
+
+## Back-end
+
+https://github.com/lucassouzast/portfolio-api
+
+## Executando localmente
+
+```bash
+git clone https://github.com/lucassouzast/portfolio-resume.git
+cd portfolio-resume
+npm install
+npm run dev
+```
+
+Build:
+
+```bash
+npm run build
+```
+
+## Objetivo
+
+Além de funcionar como meu portfólio profissional, este projeto demonstra integração entre React, TypeScript, API REST, autenticação administrativa, gerenciamento dinâmico de projetos e upload de imagens.
+
+## Autor
+
+**Lucas Pereira de Souza**
+
+GitHub: https://github.com/lucassouzast  
+LinkedIn: https://www.linkedin.com/in/lucassouza-js/
