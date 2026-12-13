@@ -1,182 +1,152 @@
-import Container from "@mui/material/Container";
-import devSvg from "../assets/code_typing-amico.svg";
-import { Divider, CssBaseline, Typography, Box } from "@mui/material";
-import { TypeAnimation } from "react-type-animation";
-import ParticlesBackground from "../components/ParticlesBackground";
-import { SkillsIcons } from "../components/Skills";
-import ResponsiveAppBar from "../components/ResponsiveAppBar";
-import { ProjectSection } from "../components/Projects";
-import Footer from "../components/Footer";
+import { useEffect, useRef, useState } from "react";
+import { GitHub, Icon } from "../components/Icon";
+import Showcase from "../components/Showcase";
 
-const pageBackgroundSx = {
-  minHeight: "100vh",
-  background:
-    "radial-gradient(1200px 600px at 20% -10%, rgba(255, 181, 167, 0.35), transparent 60%), radial-gradient(1200px 600px at 110% 10%, rgba(120, 149, 255, 0.35), transparent 60%), linear-gradient(180deg, #0f172a 0%, #111827 100%)",
-  color: "#fff",
-  position: "relative",
-  overflow: "hidden",
-} as const;
+const social = {
+  LinkedIn: "https://www.linkedin.com/in/lucassouza-js/",
+  GitHub: "https://github.com/lucassouzast",
+  Instagram: "https://www.instagram.com/lucassouza.__/",
+};
 
-const glassPanelSx = {
-  boxShadow: "0 20px 60px rgba(15, 23, 42, 0.45)",
-  backdropFilter: "blur(10px)",
-  borderRadius: 2,
-} as const;
+const layers = [
+  {
+    name: "Interface",
+    headline: "Do cardápio à cozinha",
+    text: "No Grego Burgue, o pedido pode começar em casa, no balcão ou por um QR Code na mesa. Desenvolvi o checkout para esses caminhos e o painel que organiza a fila em tempo real.",
+    tools: "React, TypeScript, Material UI, Vite",
+  },
+  {
+    name: "Serviços",
+    headline: "O pedido não pode parar",
+    text: "No Katallo, separei a liberação do pedido, o preparo e a impressão em filas de processamento. O Socket.IO leva as mudanças de estado às telas da operação.",
+    tools: "Node.js, Express, Socket.IO, Redis, BullMQ",
+  },
+  {
+    name: "Dados",
+    headline: "Um banco por restaurante",
+    text: "Projetei o Katallo com dados isolados por estabelecimento. Nas integrações com Mercado Pago e Asaas, tratei confirmações repetidas e a reconciliação dos eventos de pagamento.",
+    tools: "MongoDB, Mongoose, APIs REST, webhooks",
+  },
+];
 
-const primaryGradientTextSx = {
-  background: "linear-gradient(120deg, #f97316 0%, #ef4444 100%)",
-  WebkitBackgroundClip: "text",
-  backgroundClip: "text",
-  color: "transparent",
-  WebkitTextFillColor: "transparent",
-} as const;
-
-function App() {
+function Masthead() {
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   return (
-    <>
-      <CssBaseline />
-      <Box id="home" sx={pageBackgroundSx}>
-        <ParticlesBackground />
-        <ResponsiveAppBar />
-
-        <Container sx={{ pt: 12, pb: 6, position: "relative", zIndex: 1 }}>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: { xs: "column", md: "row" },
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: { xs: 4, md: 6 },
-              mt: 10,
-              ...glassPanelSx,
-              backgroundColor: "transparent",
-              backdropFilter: "none",
-              px: { xs: 2.5, md: 4 },
-              py: { xs: 3, md: 4 },
-            }}
-          >
-            <Box
-              sx={{
-                flex: 1,
-                textAlign: { xs: "center", md: "left" },
-              }}
-            >
-              <Typography
-                variant="h6"
-                gutterBottom
-                sx={{
-                  display: "inline-block",
-                  ...primaryGradientTextSx,
-                  fontWeight: 800,
-                }}
-              >
-                <TypeAnimation
-                  sequence={[
-                    "Olá, tudo bem?",
-                    1200,
-                    "",
-                    250,
-                    "Desenvolvedor Full Stack",
-                    2000,
-                    "",
-                    250,
-                  ]}
-                  speed={55}
-                  repeat={Infinity}
-                  cursor
-                  wrapper="span"
-                />
-              </Typography>
-              <Typography
-                variant="h4"
-                fontWeight="bold"
-                gutterBottom
-                sx={{ fontSize: { xs: "2rem", md: "2.5rem" } }}
-              >
-                Lucas Souza
-              </Typography>
-              <Typography
-                variant="body1"
-                mt={2}
-                sx={{ fontSize: { xs: "1rem", md: "1.1rem" } }}
-              >
-                Desenvolvedor Full Stack com experiência prática no front-end
-                (React, Next.js, TypeScript, Tailwind, Material UI e Styled
-                Components) e no back-end (Node.js e Express). Já desenvolvi
-                aplicações com integrações via APIs REST, CRUD e autenticação
-                JWT, utilizando MongoDB, além de aplicar boas práticas como
-                componentização, Clean Code e SEO no dia a dia. Atualmente estou
-                aprendendo React Native e já desenvolvi pequenos projetos para
-                evoluir na criação de apps móveis.
-              </Typography>
-            </Box>
-            <Box sx={{ flex: 1, textAlign: "center" }}>
-              <Box
-                component="img"
-                src={devSvg}
-                alt="Ilustração desenvolvedor"
-                sx={{
-                  maxWidth: "100%",
-                  height: "auto",
-                  borderRadius: 2,
-                  boxShadow: "0 16px 40px rgba(15, 23, 42, 0.35)",
-                }}
-              />
-            </Box>
-          </Box>
-
-          <Typography
-            variant="h6"
-            align="center"
-            mt={8}
-            sx={{
-              fontStyle: "italic",
-              fontSize: { xs: "1rem", md: "1.25rem" },
-              px: { xs: 2, md: 0 },
-            }}
-          >
-            "O sucesso é a soma de pequenos esforços repetidos dia após dia." —
-            Robert Collier
-          </Typography>
-
-          <Divider sx={{ my: 8 }} />
-
-          <Box textAlign="center" id="skills">
-            <Typography
-              variant="h5"
-              fontWeight="bold"
-              gutterBottom
-              sx={{ fontSize: { xs: "1.5rem", md: "2rem" } }}
-            >
-              Habilidades Profissionais
-            </Typography>
-            <Box
-              sx={{
-                ...glassPanelSx,
-                p: { xs: 2.5, md: 4 },
-                mt: 4,
-              }}
-            >
-              <SkillsIcons />
-            </Box>
-            <Box
-              sx={{
-                ...glassPanelSx,
-                py: 16,
-                px: 4,
-                color: "white",
-                mt: 4,
-              }}
-              id="projects"
-            >
-              <ProjectSection />
-            </Box>
-          </Box>
-        </Container>
-        <Footer />
-      </Box>
-    </>
+    <header className="masthead bound" onKeyDown={event => {
+      if (open && event.key === "Escape") { setOpen(false); menuButton.current?.focus(); }
+    }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
+      <a className="brand" href="#home" aria-label="Lucas Souza, início" onClick={() => setOpen(false)}>
+        <img src="/ls.svg" width="55" height="32" alt=""/>
+      </a>
+      <button type="button" className="menu-button" aria-controls="navigation" ref={menuButton}
+        aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? "Fechar" : "Menu"} <Icon name={open ? "close" : "menu"} />
+      </button>
+      <nav id="navigation" data-open={open} aria-label="Navegação principal" onClick={() => setOpen(false)}>
+        <a href="#projects">Projetos</a>
+        <a href="#skills">Experiência</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a className="linkedin text-link" href={social.LinkedIn} target="_blank" rel="noreferrer">LinkedIn <Icon name="external" size={15}/></a>
+    </header>
   );
 }
 
-export default App;
+function ExplodedView({ onSelect }: { onSelect: (index: number) => void }) {
+  return (
+    <div className="diagram" role="group" aria-label="Conheça minha experiência por camada">
+      <div className="plot" aria-hidden="true"/>
+      <img className="machine" src="/stack.webp" srcSet="/stack-480.webp 480w, /stack-720.webp 720w, /stack.webp 1180w"
+        sizes="(max-width: 760px) 65vw, (max-width: 1540px) 35vw, 510px" width="1180" height="1180" fetchPriority="high"
+        alt="Ilustração de três placas sobrepostas: interface, serviços e dados." />
+      {layers.map(({ name }, index) =>
+        <a key={name} href="#skills" className={"pin pin-" + index} onClick={() => onSelect(index)}
+          aria-label={"Ver experiência: " + name}>
+          <span>{name}</span><i aria-hidden="true"/>
+        </a>
+      )}
+    </div>
+  );
+}
+
+function Experience({ selected, onSelect }: { selected: number; onSelect: (index: number) => void }) {
+  return (
+    <section className="bound section experience" id="skills" aria-labelledby="experience-title">
+      <div className="bio">
+        <h2 id="experience-title">Experiência</h2>
+        <p>Sou Lucas Pereira de Souza. Desenvolvo produtos web com React e Node.js, de sites institucionais a sistemas que recebem pedidos, processam pagamentos e imprimem comandas.</p>
+        <p>Também trabalho com Next.js, Tailwind e Styled Components. Estou estudando React Native para levar essa experiência ao celular.</p>
+        <a className="text-link" href="https://github.com/lucassouzast/katallo-architecture-case" target="_blank" rel="noreferrer">Arquitetura do Katallo <Icon name="external" size={16}/></a>
+      </div>
+      <div className="chapters">
+        {layers.map(({ name, headline, text, tools }, index) => {
+          const expanded = selected === index;
+          return <div className="chapter" key={name}>
+            <h3><button type="button" aria-expanded={expanded} aria-controls={"layer-" + index}
+              onClick={() => onSelect(expanded ? -1 : index)}>
+              <span>{name}</span><Icon name={expanded ? "minus" : "plus"} />
+            </button></h3>
+            <div className="details" id={"layer-" + index} hidden={!expanded}>
+              <h4>{headline}</h4><p>{text}</p><p className="mono">{tools}</p>
+            </div>
+          </div>;
+        })}
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <footer id="contato" className="contact">
+      <div className="bound">
+        <div className="contact-message">
+          <h2>Vamos conversar<span>?</span></h2>
+          <div className="social">
+            {Object.entries(social).map(([title, url]) =>
+              <a key={url} className="text-link" href={url} target="_blank" rel="noreferrer">
+                {title} <Icon name="external" size={17} />
+              </a>)}
+          </div>
+        </div>
+        <div className="signoff">
+          <span>© {new Date().getFullYear()} Lucas Souza</span>
+          <a className="text-link" href="#home">Voltar ao início <Icon name="up" size={16}/></a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function HomePage() {
+  const [selected, setSelected] = useState(0);
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
+  return (
+    <div className="portfolio" id="home">
+      <a className="skip" href="#main">Pular para o conteúdo</a>
+      <Masthead/>
+      <main id="main">
+        <section className="hero bound" aria-labelledby="name">
+          <div className="hero-copy">
+            <h1 id="name">Lucas<br/>Souza<span>.</span></h1>
+            <p className="role">Desenvolvedor Full Stack</p>
+            <p className="statement">Crio sistemas em React e Node.js, do pedido no celular à impressão na cozinha.</p>
+            <div className="actions">
+              <a className="primary" href="#projects">Ver projetos <Icon name="down" size={18}/></a>
+              <a className="text-link" href={social.GitHub} target="_blank" rel="noreferrer"><GitHub/> GitHub <Icon name="external" size={14}/></a>
+            </div>
+          </div>
+          <ExplodedView onSelect={setSelected}/>
+        </section>
+        <Showcase/>
+        <Experience selected={selected} onSelect={setSelected}/>
+      </main>
+      <Contact/>
+    </div>
+  );
+}

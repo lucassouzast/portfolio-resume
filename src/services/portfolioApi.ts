@@ -50,7 +50,7 @@ export type UploadProjectImagesResponse = {
 };
 
 const getAxiosErrorMessage = (error: unknown) => {
-  const axiosError = error as AxiosError<any>;
+  const axiosError = error as AxiosError<{ message?: string }>;
 
   const messageFromApi = axiosError?.response?.data?.message;
   if (typeof messageFromApi === "string" && messageFromApi.trim()) {
@@ -69,7 +69,6 @@ export const LoginService = async (body: LoginBody) => {
     const response = await api.post<LoginResponse>("/auth/login", body);
     return response;
   } catch (error) {
-    console.log(error);
     throw new Error(getAxiosErrorMessage(error));
   }
 };
@@ -81,7 +80,6 @@ export const ListProjectsService = async (token?: string) => {
     });
     return response;
   } catch (error) {
-    console.log(error);
     throw new Error(getAxiosErrorMessage(error));
   }
 };
@@ -96,7 +94,6 @@ export const CreateProjectService = async (
     });
     return response;
   } catch (error) {
-    console.log(error);
     throw new Error(getAxiosErrorMessage(error));
   }
 };
@@ -108,7 +105,6 @@ export const GetProjectByIdService = async (token: string, projectId: string) =>
     });
     return response;
   } catch (error) {
-    console.log(error);
     throw new Error(getAxiosErrorMessage(error));
   }
 };
@@ -124,7 +120,6 @@ export const UpdateProjectService = async (
     });
     return response;
   } catch (error) {
-    console.log(error);
     throw new Error(getAxiosErrorMessage(error));
   }
 };
@@ -136,7 +131,6 @@ export const DeleteProjectService = async (token: string, projectId: string) => 
     });
     return response;
   } catch (error) {
-    console.log(error);
     throw new Error(getAxiosErrorMessage(error));
   }
 };
@@ -157,7 +151,6 @@ export const UploadProjectImageService = async (token: string, file: File) => {
     );
     return response;
   } catch (error) {
-    console.log(error);
     throw new Error(getAxiosErrorMessage(error));
   }
 };
@@ -180,7 +173,6 @@ export const UploadProjectImagesService = async (token: string, files: File[]) =
     );
     return response;
   } catch (error) {
-    console.log(error);
     throw new Error(getAxiosErrorMessage(error));
   }
 };
@@ -207,7 +199,6 @@ export const UploadProjectImagesToProjectService = async (
     );
     return response;
   } catch (error) {
-    console.log(error);
     throw new Error(getAxiosErrorMessage(error));
   }
 };

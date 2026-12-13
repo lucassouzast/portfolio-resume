@@ -1,0 +1,342 @@
+[
+  {
+    "_id": "6afdc27e5dac8fea2441a9b1",
+    "title": "Katallo",
+    "description": "Projetei uma plataforma SaaS para gestão de restaurantes, com pedidos, cozinha, mesas e comandas, estoque, pagamentos e\nassinaturas; arquitetura multi-tenant com isolamento de dados por estabelecimento.\n• Estruturei eventos em tempo real com Socket.IO e processamento assíncrono com Redis, BullMQ e workers, separando\nliberação de pedidos, preparo e impressão operacional.\n• Desenvolvi integrações com Mercado Pago e Asaas, incluindo webhooks, idempotência, validações de confirmação e\nreconciliação de eventos financeiros.\n• Implementei aplicação desktop em Electron, fluxos de autenticação e permissões e testes automatizados de cenários críticos;\nintegrações com iFood e Quero Delivery em produção.",
+    "image": "https://res.cloudinary.com/dcafwtss0/image/upload/v1795015487/portfolio/projects/xpuxidasctxn9uhljrda.png",
+    "liveUrl": "katallo.com.br",
+    "githubLink": "https://github.com/lucassouzast/katallo-architecture-case",
+    "type": "completed",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "Vite",
+      "Material UI (MUI)",
+      "HTML5",
+      "CSS3",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Redis",
+      "BullMQ",
+      "Socket.IO",
+      "Electron",
+      "JWT",
+      "APIs REST",
+      "Webhooks",
+      "Git",
+      "GitHub",
+      "Linux",
+      "Nginx",
+      "PM2",
+      "VPS (Hostinger)",
+      "SSL/TLS",
+      "node:test",
+      "Jest",
+      "k6",
+      "Mercado Pago",
+      "Asaas",
+      "iFood API",
+      "Quero Delivery API",
+      "Saipos API."
+    ],
+    "images": [
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1795015293/portfolio/projects/qqoeu1t9eviuttubklq0.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1795015293/portfolio/projects/oawm3wt8g3sa0th8xyar.webp"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1795015293/portfolio/projects/og5ufe0zqgxinqgi4tse.webp"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1795015293/portfolio/projects/mwljqt7ciiiosr0z6yqj.webp"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1795015293/portfolio/projects/tnynqbatxc6o4lcs6vya.webp"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1795015294/portfolio/projects/cf7zdn3jqsiakpz5vesv.webp"
+      }
+    ],
+    "createdAt": "2026-11-18T15:21:34.832Z",
+    "slug": "katallo"
+  },
+  {
+    "_id": "69f3b73d8686588079cbcd26",
+    "title": "Grego Burgue",
+    "description": "Sistema completo de cardápio e gestão de pedidos para hamburgueria, com checkout para entrega, retirada, consumo local e pedidos por QR Code na mesa. Inclui painel administrativo com controle em tempo real de pedidos, programa de fidelidade com pontos e resgate, promoções agendadas, gestão de horários/pausas operacionais, formas de pagamento configuráveis, notificações push para clientes e fluxo de impressão térmica com automações.",
+    "image": "https://res.cloudinary.com/dcafwtss0/image/upload/v1777579834/portfolio/projects/v5xj9qtzgglxh980ay74.png",
+    "liveUrl": "https://dev.gregoburgue.com.br/",
+    "type": "completed",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Material UI",
+      "Emotion",
+      "Axios",
+      "React Router DOM",
+      "Recharts",
+      "Embla Carousel",
+      "jsPDF",
+      "ESLint",
+      "Vite React Plugin",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "bcrypt",
+      "Multer",
+      "Sharp",
+      "QRCode",
+      "Helmet",
+      "CORS",
+      "Express Rate Limit",
+      "Dotenv",
+      "Compression",
+      "Nodemon"
+    ],
+    "images": [
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1777579835/portfolio/projects/kkrzapd30psy8gmhte5z.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1777579836/portfolio/projects/ai53qnmtswjcjn0rrkmh.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1777579836/portfolio/projects/c3fitmk1zsymignk1ibs.png"
+      }
+    ],
+    "createdAt": "2026-04-30T20:10:37.149Z",
+    "slug": "grego-burgue"
+  },
+  {
+    "_id": "69a602d24d1b4df533ed46d5",
+    "title": "Psicologo Abdiel Ferreira",
+    "description": "Projeto desenvolvido para um psicólogo com foco em simplificar a rotina clínica, melhorar a organização dos atendimentos e oferecer uma experiência mais prática para os pacientes. A solução foi pensada para reduzir tarefas operacionais e trazer mais agilidade no dia a dia profissional.",
+    "image": "https://res.cloudinary.com/dcafwtss0/image/upload/v1772487567/portfolio/projects/hmnmioiihplq1iveuw6z.png",
+    "liveUrl": "https://abdielferreirapsi.com.br/",
+    "type": "completed",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Material UI (MUI)",
+      "Emotion",
+      "Framer Motion"
+    ],
+    "images": [
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1772487376/portfolio/projects/faakfmywslu5ypbt5xln.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1772487376/portfolio/projects/ezwt6c01hxwmsvjqpm8v.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1772487376/portfolio/projects/i8k1g7wu8vjuxnqvlyui.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1772487376/portfolio/projects/q0g4nvdaifbpepmuh8cr.png"
+      }
+    ],
+    "createdAt": "2026-03-02T21:36:18.512Z",
+    "slug": "abdiel-ferreira"
+  },
+  {
+    "_id": "699724e46c08f3e449c236f5",
+    "title": "Primeburguer",
+    "description": "Solução completa de gestão e vendas para delivery, contando com, cardápio digital responsivo, carrinho com envio direto para o whatsapp, painel administrativo completo, dashboard interativo, historico de clientes, atualização de status de pedidos em tempo real, gestão de produtos, categorias e adicionais, impressão térmica de comandas.",
+    "image": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771513059/portfolio/projects/mpbh24jdeqanlj2rzi61.png",
+    "liveUrl": "https://primeburguerst.com/",
+    "type": "completed",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Material UI",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "JWT",
+      "Multer + Cloudinary"
+    ],
+    "images": [
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771513060/portfolio/projects/z0k653j5ounxucffv2n7.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771513060/portfolio/projects/r49wnysd0pjh2esm7bgk.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771513061/portfolio/projects/klwpmi0u0r2h54fw72h8.jpg"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771513061/portfolio/projects/imwly3dlhkwm0nr4ulpp.jpg"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771513061/portfolio/projects/lqcnfyktd5wqicnph3cl.jpg"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771513060/portfolio/projects/zd9jlxc6oj2kzuebnyfh.jpg"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771513061/portfolio/projects/eealbx78frc3znfgdxy4.jpg"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771513060/portfolio/projects/ffhaooacmujbgdudd1pz.jpg"
+      }
+    ],
+    "createdAt": "2026-02-19T14:57:40.076Z",
+    "slug": "primeburguer"
+  },
+  {
+    "_id": "698d20f8ac645241b1e9807a",
+    "title": "Porfolio Painel",
+    "description": "Painel + API do meu portfolio construida com intuito de facilitar o gerenciamento de conteudo exposto sobre meus projetos.\nO front end foi construido utilizando React, Material UI, Gerenciamento de Estado, Axios.\nA API foi construída com Node.js Express e MongoDB Permite gerenciar projetos e autenticação do painel administrativo usando JWT",
+    "image": "https://i.imgur.com/7aaOK16.png",
+    "githubLink": "https://github.com/lucassouzast/portfolio-api",
+    "type": "learning",
+    "technologies": [
+      "Node",
+      "MongoDB",
+      "jwt",
+      "bcrypt",
+      "express",
+      "cors"
+    ],
+    "images": [
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771517728/portfolio/projects/yuvb2g85x5vykh8tcd6q.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771517728/portfolio/projects/r46dkstnkzckmryu2w6j.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771517728/portfolio/projects/szwo5o8qsqk5ingzbrqh.png"
+      }
+    ],
+    "createdAt": "2026-02-12T00:38:16.058Z",
+    "slug": "portfolio"
+  },
+  {
+    "_id": "698cdbd0250fbcf1786a9b8d",
+    "title": "Alfred Chat",
+    "description": "O projeto foi realizado como freela para uma empresa que oferece soluções de IA em atendimento automatizado para comércios de diferentes portes. Landing page em React e TypeScript, Styled Components para estilização e React-Slick para o carrossel.",
+    "image": "https://i.imgur.com/ir12n0G.png",
+    "liveUrl": "https://alfredchat.com.br",
+    "type": "completed",
+    "technologies": [
+      "React",
+      "Material Design UI",
+      "Swipper"
+    ],
+    "images": [
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771517574/portfolio/projects/bezmjqe9thnv9o7fz3mt.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771517573/portfolio/projects/cla9n6zmksgtz6pierkq.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771517573/portfolio/projects/bthgjoxockyzsxz2esjk.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771517573/portfolio/projects/vqniespskqxpgm8dwvli.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771517574/portfolio/projects/etzmghsmljs6otno9hoy.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771517573/portfolio/projects/dvngwhsdoovbxwdj4gwc.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771517573/portfolio/projects/jchvd1qt7iydohih0npy.png"
+      }
+    ],
+    "createdAt": "2026-02-11T19:43:12.199Z",
+    "slug": "alfred-chat"
+  },
+  {
+    "_id": "698cdb7c250fbcf1786a9b8a",
+    "title": "JL Solutec",
+    "description": "O projeto realizado para uma empresa que fornece soluções prediais. Foi realizado configuração de emails e hospedagem, foi utilizado emailjs para recebimento de contato de clientes e swipper para o carrossel das empresas parceiras.",
+    "image": "https://i.imgur.com/4Lc5vlP.png",
+    "liveUrl": "https://jlsolutec.com.br",
+    "type": "completed",
+    "technologies": [
+      "React",
+      "Material Design UI",
+      "EmailJS",
+      "Swipper"
+    ],
+    "images": [
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771518051/portfolio/projects/btmc4vktl4yspbxyxpjv.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771518051/portfolio/projects/cvk8t9iri72c7ocengxn.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771518051/portfolio/projects/e0eugjnx0qzq9ere3wz0.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771518051/portfolio/projects/yiiqoru6ykjuwas8bpud.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771518051/portfolio/projects/voimuqgweyoklxo8llhm.jpg"
+      }
+    ],
+    "createdAt": "2026-02-11T19:41:48.919Z",
+    "slug": "jl-solutec"
+  },
+  {
+    "_id": "698cdb24250fbcf1786a9b87",
+    "title": "Poupa+",
+    "description": "O Poupa+ é uma aplicação web de controle financeiro pessoal, onde o usuário pode se cadastrar/autenticar, cadastrar categorias de receitas e despesas, registrar transações, filtrar lançamentos e acompanhar indicadores no dashboard (saldo, entradas, saídas e fluxo mensal em gráficos), além de gerenciar dados de perfil e segurança da conta.",
+    "image": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771851297/portfolio/projects/dugq0r5ak84dwm4kpi9r.png",
+    "liveUrl": "https://front-poupamais.onrender.com/",
+    "githubLink": "https://github.com/lucassouzast/front-poupamais",
+    "type": "learning",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Material UI (MUI)",
+      "Emotion",
+      "Recharts",
+      "Zustand",
+      "React Router DOM",
+      "Axios",
+      "ESLint"
+    ],
+    "images": [
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771852086/portfolio/projects/znhk3g6o09zwcedpeahw.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771852086/portfolio/projects/ba2fxcl5yv1l9lszdaw6.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771852088/portfolio/projects/ocaabq8hkxq41q21lelp.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771852086/portfolio/projects/e7lte8ei53run7g0jiko.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771852086/portfolio/projects/nlobxwskxkrnl8bcwiqn.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771852086/portfolio/projects/fxctym3rznomu2lrue8p.png"
+      },
+      {
+        "imageUrl": "https://res.cloudinary.com/dcafwtss0/image/upload/v1771852086/portfolio/projects/olc87dx8meui8dg79lrc.png"
+      }
+    ],
+    "createdAt": "2026-02-11T19:40:20.445Z",
+    "slug": "poupa-mais"
+  }
+]
